@@ -245,7 +245,7 @@
   .section-main-product [data-product-color-option] .swatch-option__label-text {
     min-width: 0;
     overflow-wrap: anywhere;
-    font: 400 8px/10px var(--body-font-family);
+    font: 400 8px/10px 'Maxbuy Product Public Sans', Arial, sans-serif;
   }
 
   .section-main-product [data-product-color-option] .swatch-option__value:is(:checked, .selected) + .swatch-option__label[data-swatch-type="color"] {

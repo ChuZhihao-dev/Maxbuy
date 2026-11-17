@@ -38,8 +38,20 @@
       assign is_product_color_option = false
       assign product_option_key = product_option.name | strip | downcase
       assign native_swatch_count = product_option.values | map: 'swatch' | compact | size
-      if is_product_page and block.settings.enable_color_swatches
-        if product_option_key == 'color' or product_option_key == 'colour' or native_swatch_count > 0
+      assign is_color_option = false
+      if block.settings.enable_color_swatches
+        assign color_option_names = 'color;colour;select color;select colour;颜色;顏色' | split: ';'
+        assign configured_color_option_names = settings.swatch_option_name | split: ';'
+        if color_option_names contains product_option_key or native_swatch_count > 0
+          assign is_color_option = true
+        endif
+        for configured_name in configured_color_option_names
+          assign configured_key = configured_name | strip | downcase
+          if configured_key == product_option_key
+            assign is_color_option = true
+          endif
+        endfor
+        if is_product_page and is_color_option
           assign is_product_color_option = true
         endif
       endif
@@ -162,7 +174,7 @@
           class="variant-picker__product-option flex flex-wrap gap-1.5 {% if show_content_center %} justify-center{% endif %}"
           data-picker-type="{{ block.settings.picker_type }}"
         >
-          {% render 'variant-options', product: product, variant: variant, product_option: product_option, product_form_id: product_form_id, section: section, variant_picker_type: block.settings.picker_type, enable_color_swatches: block.settings.enable_color_swatches, show_swatch_label: is_product_page %}
+          {% render 'variant-options', product: product, variant: variant, product_option: product_option, product_form_id: product_form_id, section: section, variant_picker_type: block.settings.picker_type, enable_color_swatches: block.settings.enable_color_swatches, is_color_option: is_color_option, show_swatch_label: is_product_page %}
         </div>
       </fieldset>
     {% elsif block.settings.picker_type == 'dropdown' %}

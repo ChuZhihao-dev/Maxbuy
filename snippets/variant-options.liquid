@@ -20,14 +20,13 @@
   assign swatch_count = false
 
   assign show_color_swatch = false
-  assign swatch_option_name = settings.swatch_option_name | split: ';'
   assign list_swatch_option_values = settings.swatch_option_values | newline_to_br | strip_newlines | split: '<br />'
 
   if enable_color_swatches
-    if swatch_option_name contains product_option.name
+    if is_color_option
       assign show_color_swatch = true
     endif
-      assign swatch_count = product_option.values | map: 'swatch' | compact | size
+    assign swatch_count = product_option.values | map: 'swatch' | compact | size
   endif
 %}
 {% assign swatch_ratio = 1 %}
@@ -58,11 +57,12 @@
 
         assign swatch_value_option = null
         assign multi_colors = null
+        assign option_value_key = option_value.name | strip | downcase
         if show_color_swatch
           for swatch_option in list_swatch_option_values
-            assign swatch_item_key = swatch_option | split: ':' | first
+            assign swatch_item_key = swatch_option | split: ':' | first | strip | downcase
             assign swatch_item_value = swatch_option | split: ':' | last | strip
-            if swatch_item_key == option_value
+            if swatch_item_key == option_value_key
               assign swatch_value_option = swatch_item_value
               break
             endif
@@ -119,7 +119,21 @@
         endif
         if swatch_value == false
           assign swatch_option_style = 'color'
-          assign swatch_value = option_value.name
+          assign swatch_value = option_value_key
+          if show_swatch_label
+            case option_value_key
+              when 'red'
+                assign swatch_value = '#ed1c24'
+              when 'purple'
+                assign swatch_value = '#b99ad7'
+              when 'black'
+                assign swatch_value = '#000000'
+              when 'green'
+                assign swatch_value = '#5a6657'
+              when 'gray', 'grey'
+                assign swatch_value = '#bdbdbd'
+            endcase
+          endif
         endif
       %}
       {% style %}
