@@ -59,7 +59,9 @@
       const pageHasCollectionState = [...new URL(location.href).searchParams.keys()].some(key => key.startsWith('filter.') || key === 'sort_by' || key === 'page' || key.startsWith('page_'));
       if (canRestore && this.independent) {
         this.navigate(restoredURL, { history: false });
-      } else if (this.dataset.independentSource === 'true' && pageHasCollectionState) {
+      } else if (this.dataset.independentSource === 'true' && (this.dataset.pageContext === 'true' || pageHasCollectionState)) {
+        // Page renders can omit native collection filters. Hydrate from the collection
+        // before caching so returning to page one also keeps the complete filters.
         this.navigate(this.currentURL, { history: false });
       } else {
         this.cache.set(this.cacheKey(this.currentURL), { html: this.results.innerHTML, handle: this.dataset.collectionHandle, count: this.dataset.productCount });

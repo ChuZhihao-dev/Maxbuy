@@ -12,6 +12,47 @@ function component(url = 'https://shop.test/en-gh/collections/tvs?preview_theme_
   vm.runInNewContext(fs.readFileSync('assets/main-maxbuy-collection.js', 'utf8'), context);
   return { instance: new Component(), assigned, location, context };
 }
+
+function connectHarness(dataset, state = {}) {
+  const result = component('https://shop.test/en-gh/pages/super-deals?preview_theme_id=42');
+  const { instance, context } = result;
+  instance.dataset = dataset;
+  instance.addEventListener = instance.initContent = instance.updateTitle = () => {};
+  instance.querySelector = () => ({ innerHTML: 'Page HTML without filters' });
+  context.document.addEventListener = () => {};
+  context.window = { matchMedia: () => ({ addEventListener() {} }), addEventListener() {} };
+  context.history = { state };
+  const requests = [];
+  instance.navigate = (url, options) => requests.push({ url: new URL(url), options });
+  instance.connectedCallback();
+  return { ...result, requests };
+}
+
+test('each Page collection hydrates its own first page without caching incomplete Page HTML', () => {
+  for (const [sectionId, handle] of [['first', 'on-sale-1'], ['second', 'lg']]) {
+    const { instance, requests } = connectHarness({ sectionId, independentSource: 'true', pageContext: 'true', collectionUrl: `/en-gh/collections/${handle}` });
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].url.pathname, `/en-gh/collections/${handle}`);
+    assert.equal(requests[0].url.searchParams.get('preview_theme_id'), '42');
+    assert.equal(requests[0].url.searchParams.has('page'), false);
+    assert.equal(requests[0].options.history, false);
+    assert.equal(instance.cache.size, 0);
+  }
+});
+
+test('Page initialization restores saved per-instance filters and pagination before hydration', () => {
+  const saved = 'https://shop.test/en-gh/collections/lg?filter.p.vendor=LG&page=2&preview_theme_id=42';
+  const { requests } = connectHarness({ sectionId: 'second', independentSource: 'true', pageContext: 'true', collectionUrl: '/en-gh/collections/lg' }, { maxbuyCollections: { second: saved } });
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url.href, saved);
+  assert.equal(requests[0].options.history, false);
+});
+
+test('native collection first render still uses server HTML without an extra request', () => {
+  const { instance, requests } = connectHarness({ sectionId: 'native', independentSource: 'false', pageContext: 'false' });
+  assert.equal(requests.length, 0);
+  assert.equal(instance.cache.size, 1);
+});
 test('committing an unchecked landing entry really removes its scope and preserves market/preview', () => {
   const { instance } = component();
   const url = instance.buildURL([['filter.p.vendor', 'TECNO'], ['sort_by', 'best-selling']], '/en-gh/collections/all');
