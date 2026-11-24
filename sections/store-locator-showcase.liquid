@@ -9,7 +9,7 @@
 {%- endstyle -%}
 <maxbuy-store-locator
   id="StoreLocator-{{ section.id }}"
-  class="store-showcase"
+  class="store-showcase{% if section.settings.section_width == 'page-width' %} store-showcase--page-width page-width{% endif %}"
   data-section-id="{{ section.id }}"
   data-design-mode="{{ request.design_mode }}"
   data-result-label="{{ section.settings.results_label | escape }}"
@@ -92,6 +92,7 @@
   "settings": [
     { "type": "paragraph", "content": "Add one Store location block per store. Drag blocks to change the order. Store fields and selection behavior follow the theme's original store locator." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Find A Maxbuy Store Near You" },
+    { "type": "select", "id": "section_width", "label": "组件布局", "options": [{ "value": "full-width", "label": "全宽" }, { "value": "page-width", "label": "跟随页面宽度" }], "default": "full-width", "info": "跟随页面宽度时，组件背景与内容均限制在主题设置的页面宽度内。" },
     { "type": "image_picker", "id": "background_image", "label": "Background image", "info": "Uses the original design background when empty." },
     { "type": "color", "id": "background_color", "label": "Background color", "default": "#000000" },
     { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#ed1c24" },

@@ -32,7 +32,18 @@
       <source media="(max-width: 767px)" srcset="{{ 'store-locator-phone-mobile.svg' | asset_url }}">
       <img src="{{ 'store-locator-phone.svg' | asset_url }}" width="16" height="16" alt="">
     </picture>
-    <span>{{ section.settings.phone_label | escape }} <a data-store-phone href="tel:{{ block.settings.phone | remove: ' ' | escape }}">{{ block.settings.phone | escape }}</a></span>
+    <span>{{ section.settings.phone_label | escape }} <span data-store-phone>
+      {%- assign phone_numbers = block.settings.phone | replace: '，', ',' | replace: ';', ',' | replace: '；', ',' | split: ',' -%}
+      {%- assign phone_separator = '' -%}
+      {%- for phone_number in phone_numbers -%}
+        {%- assign phone_number = phone_number | strip -%}
+        {%- if phone_number != blank -%}
+          {%- assign dial_number = phone_number | remove: ' ' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.' -%}
+          {{- phone_separator -}}<a href="tel:{{ dial_number | escape }}">{{ phone_number | escape }}</a>
+          {%- assign phone_separator = ', ' -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </span></span>
   </p>
   <picture class="store-showcase__arrow">
     <source media="(max-width: 767px)" srcset="{{ 'store-locator-arrow-mobile.svg' | asset_url }}">

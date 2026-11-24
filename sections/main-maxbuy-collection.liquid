@@ -5,7 +5,9 @@
 {% liquid
   assign independent_source = false
   if section.settings.source_collection != blank
-    assign independent_source = true
+    if request.page_type == 'page' or collection.handle != section.settings.source_collection.handle
+      assign independent_source = true
+    endif
     if collection.handle != section.settings.source_collection.handle
       assign collection = section.settings.source_collection
     endif
@@ -232,7 +234,10 @@
   },
   "presets": [
     {
-      "name": "Maxbuy collection"
+      "name": "Maxbuy collection",
+      "settings": {
+        "source_collection": "{{ collection }}"
+      }
     }
   ],
   "settings": [
@@ -240,7 +245,7 @@
       "type": "collection",
       "id": "source_collection",
       "label": "Display collection",
-      "info": "Required on Pages. On collection pages, leave blank to use the current collection. Selected collections filter, sort and paginate independently."
+      "info": "Defaults to the current page collection through a dynamic source. Select a collection to override it. On Pages, select a collection. To restore automatic mode, connect this setting to the template collection."
     },
     {
       "type": "select",
@@ -386,7 +391,7 @@
       "type": "image_picker",
       "id": "promotion_image",
       "label": "Desktop image",
-      "info": "Recommended: 2464 × 486. Leave empty to use the design image."
+      "info": "Recommended: 2464 × 486. Leave empty to use the design image. Dynamic sources use Display collection."
     },
     {
       "type": "image_picker",

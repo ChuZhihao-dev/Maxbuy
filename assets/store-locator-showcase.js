@@ -119,8 +119,15 @@
         card.querySelector('[data-store-hours]').textContent = store.hours;
         card.querySelector('[data-hours-row]').hidden = !store.hours;
         const phone = card.querySelector('[data-store-phone]');
-        phone.textContent = store.phone;
-        phone.href = `tel:${store.phone.replace(/[^+\d]/g, '')}`;
+        const phoneNumbers = store.phone.split(/[,，;；]/).map(number => number.trim()).filter(Boolean);
+        phone.replaceChildren();
+        phoneNumbers.forEach((number, index) => {
+          if (index) phone.append(document.createTextNode(', '));
+          const link = document.createElement('a');
+          link.textContent = number;
+          link.href = `tel:${number.replace(/[^+\d]/g, '')}`;
+          phone.append(link);
+        });
         card.querySelector('[data-phone-row]').hidden = !store.phone;
         const details = card.querySelector('[data-store-details]');
         details.textContent = store.otherDetails;

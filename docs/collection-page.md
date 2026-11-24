@@ -1,5 +1,12 @@
 # Collection 页面：设计对比、开发方案与验收
 
+## Banner 动态来源与自动集合（2026-11-23）
+
+- 默认 Collection、Brands 模板和新增组件的 preset 使用 `source_collection: "{{ collection }}"`，原生绑定当前页面系列。选择具体系列会覆盖该绑定；恢复自动模式时，将 Display collection 重新连接到模板的 collection。普通 Page 没有当前系列，仍须选择集合。单纯移除所有资源绑定会使 Shopify 的分区动态来源为空，Liquid 不能修改编辑器的资源上下文。
+- Banner 按主题编辑器保存的动态来源渲染，不再用固定的 custom 元字段空值回退。默认 Collection 的 Intro text、Heading 和 Desktop image 分别绑定 Display collection 的 `custom.intro_text`、`custom.heading` 和 `custom.desktop_image`，其他模板的手填内容保留。
+- 有效集合与当前页面系列相同时保留原生集合筛选、标题 H1 和分页；不同系列或普通 Page 使用独立实例逻辑。
+- 独立开发模板复现：Display collection 为空时，分区元字段绑定输出空；原生 `{{ collection }}` 绑定能正确输出 Smart Phones 的真实 Intro text 和 Heading。测试使用无额外回退的副本，避免把兜底显示误认为原生绑定通过。正式主题未同步。
+
 ## Page 首次加载筛选初始化（2026-11-11）
 
 - 普通 Page 中指定 Display collection 的实例首次连接时，从该集合 URL 请求当前 Section，以获取集合上下文中的原生筛选数据；不将可能缺少筛选项的 Page 初始 HTML 写入分页缓存。

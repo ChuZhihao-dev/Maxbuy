@@ -199,6 +199,7 @@
         "entry_samsung"
       ],
       "settings": {
+        "source_collection": "{{ collection }}",
         "pool_collection": "",
         "category_param": "filter.p.product_type",
         "brand_param": "filter.p.vendor",

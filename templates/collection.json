@@ -199,7 +199,7 @@
         "entry_samsung"
       ],
       "settings": {
-        "source_collection": "",
+        "source_collection": "{{ collection }}",
         "heading_tag": "auto",
         "show_breadcrumbs": true,
         "pool_collection": "",
@@ -214,8 +214,9 @@
         "show_label_badges": true,
         "best_sellers_badge_label": "Special Offer\nNew\nHOT",
         "show_promotion": true,
-        "promotion_eyebrow": "Get ready for the new term",
-        "promotion_heading": "Up to 30% off",
+        "promotion_image": "{{ section.settings.source_collection.metafields.custom.desktop_image.value }}",
+        "promotion_eyebrow": "{{ section.settings.source_collection.metafields.custom.intro_text.value }}",
+        "promotion_heading": "{{ section.settings.source_collection.metafields.custom.heading.value }}",
         "promotion_button": "Shop Now",
         "promotion_link": "",
         "enable_filtering": true,
