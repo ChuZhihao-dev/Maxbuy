@@ -26,6 +26,73 @@
         "breadcrumbs_text_link_dark": "rgba(0,0,0,0)"
       }
     },
+    "rich_text_NjzPVM": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_HqGKw3": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Buy Now Pay Later",
+            "heading_size": "large",
+            "heading_tag": "h2",
+            "highlight_effect": "underline",
+            "text_transform": "none"
+          }
+        },
+        "text_eatpyD": {
+          "type": "text",
+          "settings": {
+            "text": "<h1><strong>Buy Now Pay Later</strong></h1>",
+            "highlight_effect": "underline",
+            "text_transform": "none",
+            "number_of_lines_shown": "none",
+            "read_more_label": "Read more",
+            "see_less_label": "See less"
+          }
+        },
+        "button_cfmGzC": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "",
+            "open_new_window_button": false,
+            "show_button_style_1": "primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "open_new_window_button_2": false,
+            "show_button_style_2": "primary"
+          }
+        },
+        "caption_Y3Hmgc": {
+          "type": "caption",
+          "disabled": true,
+          "settings": {
+            "caption": "Add a tagline",
+            "text_style": "uppercase",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_HqGKw3",
+        "text_eatpyD",
+        "button_cfmGzC",
+        "caption_Y3Hmgc"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "section_width": "page-width",
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "show_section_divider": false,
+        "color_scheme_light": "",
+        "color_scheme_dark": ""
+      }
+    },
     "hero_slideshow_horizontal_jHB4tz": {
       "type": "hero-slideshow-horizontal",
       "blocks": {
@@ -565,6 +632,7 @@
         "image_crcMGF",
         "group_YRhxGg"
       ],
+      "disabled": true,
       "name": "Image with text",
       "settings": {
         "section_width": "full-width",
@@ -575,6 +643,77 @@
         "padding_top": 80,
         "padding_bottom": 80,
         "gap": 40,
+        "show_section_divider": false,
+        "color_scheme_light": "",
+        "color_scheme_dark": ""
+      }
+    },
+    "rich_text_n8Fr4C": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_DG9eab": {
+          "type": "heading",
+          "settings": {
+            "heading": "Buy Now Pay Later Policy",
+            "heading_size": "medium",
+            "heading_tag": "h1",
+            "highlight_effect": "underline",
+            "text_transform": "none"
+          }
+        }
+      },
+      "block_order": [
+        "heading_DG9eab"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "section_width": "page-width",
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "show_section_divider": false,
+        "color_scheme_light": "",
+        "color_scheme_dark": ""
+      }
+    },
+    "rich_text_r9rkeE": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_QQaqHy": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Buy Now Pay Later Policy",
+            "heading_size": "medium",
+            "heading_tag": "h1",
+            "highlight_effect": "underline",
+            "text_transform": "none"
+          }
+        },
+        "text_bU6jfJ": {
+          "type": "text",
+          "settings": {
+            "text": "<h5>Maxbuy Ghana introduce to you; our Buy Now Pay Later policy where you can purchase any product of your choice and spread the payment over 3 – 6 months without paying the full amount upfront. Your smartphones, fridges, washing machines, TVs, and more are waiting for you at Maxbuy.<br/><br/><strong>HOW IT WORKS<br/></strong><br/>1. Select your preferred product<br/>2. Provide any of your National IDs<br/>3. Make your initial 30% deposit of the product you selected&nbsp;<br/>4. Take your product home and pay the rest on instalments (3-6 months)<br/><br/>Input your details below to register for our Buy Now Pay Later and visit any Maxbuy store close to you to complete the process and take your product home. &nbsp;</h5>",
+            "highlight_effect": "underline",
+            "text_transform": "none",
+            "number_of_lines_shown": "none",
+            "read_more_label": "Read more",
+            "see_less_label": "See less"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QQaqHy",
+        "text_bU6jfJ"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "content_alignment": "left",
+        "content_alignment_mobile": "left",
+        "section_width": "page-width",
+        "padding_top": 0,
+        "padding_bottom": 36,
         "show_section_divider": false,
         "color_scheme_light": "",
         "color_scheme_dark": ""
@@ -1110,6 +1249,7 @@
         "section_width": "full-width",
         "background_color": "#ffffff",
         "accent_color": "#ed1c24",
+        "show_address": false,
         "search_placeholder": "Search By City, Area Or Landmark",
         "search_label": "Search",
         "hours_label": "Hours:",
@@ -1204,10 +1344,13 @@
   },
   "order": [
     "main",
+    "rich_text_NjzPVM",
     "hero_slideshow_horizontal_jHB4tz",
     "promotion_banner_YxjXUT",
     "flow_WyqhAX",
     "media_with_text_HtXpQa",
+    "rich_text_n8Fr4C",
+    "rich_text_r9rkeE",
     "store_locator_showcase_eFEet8",
     "rich_text_VQJwyM",
     "179516097459bb9ce3"

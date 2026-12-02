@@ -1,0 +1,12 @@
+/* Keep product names consistent across card layouts and section font shorthands. */
+.product-card__title,
+.product-card__title > a,
+.favorite-products__title,
+.maxbuy-mega-menu__product-title,
+.product-accessories__title,
+.pcc__product-title,
+.product-card-drawer-upsell__title,
+.card-product-slideshow__title > a,
+.highlight-product-card__title {
+  font-weight: 600 !important;
+}

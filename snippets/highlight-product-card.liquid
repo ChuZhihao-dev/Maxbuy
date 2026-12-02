@@ -39,7 +39,7 @@
         {{ product.vendor | default: "Product vendor"}}
       </div>
     {%- endif -%}
-    <p class="h6 md:h7 text-left rtl:text-right p-break-words">{{ product.title | default: "Product title" }}</p>
+    <p class="highlight-product-card__title h6 md:h7 text-left rtl:text-right p-break-words">{{ product.title | default: "Product title" }}</p>
     <div class="mt-0.5 text-left rtl:text-right">
       {% if login_hide_price == 'true' %}
         {% render 'guest-price-message', disabled_border: true %}

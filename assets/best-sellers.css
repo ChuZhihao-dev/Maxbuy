@@ -26,9 +26,12 @@
 .best-sellers .product-card__title { margin: 0; font-family: var(--body-font-family); font-size: 16px; font-weight: 500; line-height: 22px; text-align: center; color: #666; width: 100%; }
 .best-sellers .product-card__title a { color: #666; min-height: 0; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .best-sellers .product-card__title custom-tooltip { display: none; }
-.best-sellers .product-card__price { margin: 0; font-size: 18px; line-height: 24px; }
+.best-sellers .product-card__price { width: 100%; min-width: 0; margin: 0; font-size: 18px; line-height: 24px; }
+.best-sellers .product-card__price :is(.price__container, .price__content, .price-wrapper) { width: 100%; min-width: 0; max-width: 100%; }
+.best-sellers .price-wrapper > :is(.price, .compare-at-price) { display: inline; white-space: nowrap; }
+.best-sellers .price-wrapper > .compare-at-price { margin-inline-start: 8px; }
 .best-sellers .price__content, .best-sellers .price-wrapper { justify-content: center; }
-.best-sellers .price-wrapper { gap: 8px; font-size: 18px; line-height: 24px; }
+.best-sellers .price-wrapper { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; gap: 8px; font-size: 18px; line-height: 24px; text-align: center; }
 .best-sellers :is(.main-price, .price-wrapper > .price) { color: #000; font-family: var(--body-font-family); font-size: 18px; font-weight: 700; }
 .best-sellers .compare-at-price { color: #666; font-family: var(--body-font-family); font-size: 14px; font-weight: 400; }
 .best-sellers__shop { display: flex; align-items: center; justify-content: center; gap: 10px; align-self: center; height: 32px; padding: 0 32px; border-radius: 8px; margin-top: 12px; background: #000; color: #fff; font-family: var(--best-sellers-button-font, var(--body-font-family)); font-size: 14px; font-weight: 700; line-height: 20px; text-decoration: none; }
@@ -154,6 +157,7 @@
   .best-sellers .best-sellers__card.best-sellers__card--design-mobile .product-card__title a { min-height: 0; -webkit-line-clamp: 1; }
   .best-sellers .best-sellers__card.best-sellers__card--design-mobile .product-card__price { height: 16px; }
   .best-sellers .best-sellers__card.best-sellers__card--design-mobile .price-wrapper { gap: 5.19px; flex-wrap: nowrap; line-height: 15.57px; }
+  .best-sellers .best-sellers__card.best-sellers__card--design-mobile .price-wrapper > .compare-at-price { margin-inline-start: 5.19px; }
   .best-sellers .best-sellers__card.best-sellers__card--design-mobile .best-sellers__shop {
     display: inline-flex;
     flex: none;

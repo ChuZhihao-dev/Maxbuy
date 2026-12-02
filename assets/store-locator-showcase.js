@@ -41,14 +41,14 @@
       this.previousStores = this.querySelector('[data-previous-stores]');
       this.nextStores = this.querySelector('[data-next-stores]');
       this.previousStores.addEventListener('click', () => {
-        this.page -= 1;
-        this.filterStores(false);
+        this.changePage(-1);
       }, { signal });
       this.nextStores.addEventListener('click', () => {
-        this.page += 1;
-        this.filterStores(false);
+        this.changePage(1);
       }, { signal });
       this.mobileQuery.addEventListener('change', () => this.filterStores(), { signal });
+      this.resultsObserver = new ResizeObserver(() => this.updateResultsHeight());
+      this.resultsObserver.observe(this.results);
       this.map.addEventListener('load', () => {
         if (!this.map.getAttribute('src') || !this.getMapLocation(this.activeStore)) return;
         clearTimeout(this.mapTimeout);
@@ -104,6 +104,8 @@
       this.controller?.abort();
       this.controller = null;
       this.observer?.disconnect();
+      this.resultsObserver?.disconnect();
+      this.cancelPageAnimations();
       clearTimeout(this.mapTimeout);
     }
 
@@ -138,6 +140,7 @@
     }
 
     filterStores(resetPage = true) {
+      this.cancelPageAnimations();
       if (resetPage) this.page = 0;
       const terms = normalize(this.searchInput.value).trim().split(/\s+/).filter(Boolean);
       const matchingStores = this.stores.filter(store => {
@@ -150,6 +153,7 @@
       const visibleIds = new Set(this.visibleStores.map(store => store.id));
       for (const [id, card] of this.cards) card.hidden = !visibleIds.has(id);
       this.results.hidden = matchingStores.length === 0;
+      this.updateResultsHeight();
       this.pagination.hidden = matchingStores.length === 0;
       this.previousStores.disabled = this.page === 0;
       this.nextStores.disabled = this.page >= lastPage;
@@ -158,6 +162,35 @@
       this.status.textContent = this.dataset.resultLabel.replace('{count}', matchingStores.length);
       const active = this.visibleStores.find(store => store.id === this.activeId) || this.visibleStores[0];
       this.activateStore(active?.id || null);
+    }
+
+    changePage(direction) {
+      const previousPage = this.page;
+      this.page += direction;
+      this.filterStores(false);
+      if (this.page === previousPage || !this.mobileQuery.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const offset = direction * (getComputedStyle(this).direction === 'rtl' ? -100 : 100);
+      this.pageAnimations = this.visibleStores.map(store => this.cards.get(store.id).animate([
+        { translate: `${offset}% 0` },
+        { translate: '0 0' }
+      ], { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' }));
+    }
+
+    cancelPageAnimations() {
+      this.pageAnimations?.forEach(animation => animation.cancel());
+      this.pageAnimations = [];
+    }
+
+    updateResultsHeight() {
+      if (this.mobileQuery.matches || !this.visibleStores.length) {
+        this.results.style.removeProperty('--locator-results-height');
+        return;
+      }
+      // Fit three complete cards, including their gaps, as their content changes.
+      const cards = this.visibleStores.slice(0, 3).map(store => this.cards.get(store.id));
+      const gap = parseFloat(getComputedStyle(this.results).rowGap) || 0;
+      const height = cards.reduce((total, card) => total + card.offsetHeight, 0) + gap * (cards.length - 1);
+      this.results.style.setProperty('--locator-results-height', `${height}px`);
     }
 
     get activeStore() {

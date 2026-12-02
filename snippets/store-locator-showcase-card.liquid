@@ -9,7 +9,7 @@
 <div class="store-showcase__card{% if details_text != blank %} store-showcase__card--with-details{% endif %}" data-maxbuy-reveal="card" role="listitem" data-store-card data-store-id="{{ block.id }}" {{ block.shopify_attributes }}>
   <button type="button" class="store-showcase__card-select" data-store-id="{{ block.id }}" aria-controls="StoreLocatorMap-{{ section.id }}" aria-labelledby="{{ name_id }}" aria-describedby="{{ address_id }} {{ details_id }}" aria-pressed="false"></button>
   <h3 id="{{ name_id }}" class="store-showcase__name" data-store-name>{{ store_name | escape }}</h3>
-  <p class="store-showcase__row" data-address-row{% if block.settings.location_address == blank %} hidden{% endif %}>
+  <p class="store-showcase__row" data-address-row{% if section.settings.show_address == false or block.settings.location_address == blank %} hidden{% endif %}>
     <picture class="store-showcase__row-icon">
       <source media="(max-width: 767px)" srcset="{{ 'store-locator-pin-mobile.svg' | asset_url }}">
       <img src="{{ 'store-locator-pin.svg' | asset_url }}" width="16" height="16" alt="">

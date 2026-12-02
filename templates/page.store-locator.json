@@ -584,8 +584,10 @@
       "name": "Store locator showcase",
       "settings": {
         "heading": "Find A Maxbuy Store Near You",
+        "section_width": "full-width",
         "background_color": "#000000",
         "accent_color": "#ed1c24",
+        "show_address": false,
         "search_placeholder": "Search By City, Area Or Landmark",
         "search_label": "Search",
         "hours_label": "Hours:",

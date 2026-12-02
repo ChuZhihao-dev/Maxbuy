@@ -35,6 +35,7 @@
         {% endif %}
       </div>
       <div class="flash-deals__carousel">
+        <div class="flash-deals__viewport">
         <div class="flash-deals__track" id="DealsTrack-{{ section.id }}" tabindex="0" role="region" aria-label="{{ 'maxbuy_components.promotional_products' | t | escape }}">
           {% for product in products limit: section.settings.product_limit %}
             {% render 'best-sellers-card', product: product, section: section, index: forloop.index, collection: collection, deals_card: true %}
@@ -43,6 +44,7 @@
           {% endfor %}
         </div>
         <div class="flash-deals__shade" aria-hidden="true" hidden></div>
+        </div>
         <div class="flash-deals__navigation"{% if products == blank and request.design_mode == false %} hidden{% endif %}>
           <button type="button" data-direction="-1" aria-label="{{ 'maxbuy_components.previous_deals' | t | escape }}" aria-controls="DealsTrack-{{ section.id }}" disabled>{% render 'hero-carousel-arrow' %}</button>
           <button type="button" data-direction="1" aria-label="{{ 'maxbuy_components.next_deals' | t | escape }}" aria-controls="DealsTrack-{{ section.id }}" disabled>{% render 'hero-carousel-arrow' %}</button>

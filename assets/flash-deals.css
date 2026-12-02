@@ -13,6 +13,7 @@
 .flash-deals__unit { font-size: 10px; font-weight: 400; }
 .flash-deals__colon { font-size: 9px; }
 .flash-deals__carousel { position: relative; min-width: 0; }
+.flash-deals__viewport { position: relative; min-width: 0; }
 .flash-deals__track { display: flex; gap: 20px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .flash-deals__track::-webkit-scrollbar { display: none; }
 .flash-deals__track::after { content: ''; flex: 0 0 12px; }
@@ -30,7 +31,8 @@
 .flash-deals__badge { position: absolute; z-index: 2; top: 8px; left: 8px; background: #ed1c24; color: #fff; padding: 2px 4px; font: 700 10px/1.06 var(--body-font-family); }
 .flash-deals__badge img { position: absolute; top: 100%; left: 0; }
 .flash-deals__badge-mobile { display: none; }
-.flash-deals__shade { pointer-events: none; position: absolute; top: 0; bottom: 0; right: 0; width: 54px; background: linear-gradient(270deg, #0006, transparent); }
+.flash-deals__shade { pointer-events: none; position: absolute; inset-block: 0; inset-inline-end: 0; width: 28px; background: linear-gradient(to right, transparent, rgba(0, 0, 0, .22)); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); }
+[dir='rtl'] .flash-deals__shade { background: linear-gradient(to left, transparent, rgba(0, 0, 0, .22)); }
 .flash-deals__navigation button { position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer; }
 .flash-deals__navigation button[data-direction="-1"] { left: 10px; }
 .flash-deals__navigation button[data-direction="1"] { right: 14px; }
@@ -93,10 +95,10 @@
   .flash-deals__badge { top: 7px; left: 8px; font-size: 5.649px; font-weight: 600; line-height: 1; padding: .706px 1.412px 0; }
   .flash-deals__badge-desktop { display: none; }
   .flash-deals__badge-mobile { display: block; }
-  .flash-deals__shade { bottom: 48px; }
-  .flash-deals__navigation { display: flex; justify-content: center; gap: 12px; padding-right: 17px; margin-top: 24px; }
-  .flash-deals__navigation button { position: relative; top: auto; left: auto !important; right: auto !important; transform: none; width: 24px; height: 24px; }
+  .flash-deals__shade { width: 24px; }
+  .flash-deals__navigation { display: flex; justify-content: center; gap: 16px; padding-right: 17px; margin-top: 24px; }
+  .flash-deals__navigation button { position: relative; top: auto; left: auto !important; right: auto !important; transform: none; width: 44px; height: 44px; }
+  .flash-deals__navigation .dual-hero__mobile-icon { width: 44px; height: 44px; }
   .flash-deals .flash-deals__navigation button:disabled { visibility: visible; }
-  .flash-deals__navigation button::before { content: ''; position: absolute; width: 36px; height: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) { .flash-deals__track { scroll-behavior: smooth; } }
