@@ -94,7 +94,7 @@
     "pc_show_shipping_information": false,
     "replace_color_with_variant_images": false,
     "swatch_style": "round",
-    "swatch_option_values": "deep cherry:#CC0029;\ndive blue:#04327A;\nnight pulse:#464548;\nthermo orange:#EA8442;\ngreen texture:#DCEAC9;",
+    "swatch_option_values": "deep cherry:#CC0029;\ndive blue:#04327A;\nnight pulse:#464548;\nthermo orange:#EA8442;\ngreen texture:#DCEAC9;\nblack:#000000;\nblue:#2864B7;\ngreen:#5A6657;\norange:#F28C28;\npurple:#B99AD7;\nred:#ED1C24;\nsilver:#C0C0C0;\nviolet:#8F72B5;\nwhite:#FFFFFF;\ngold:#D4AF37;\ngray:#BDBDBD;\ngrey:#BDBDBD;\nlight blue:#ADD8E6;\nsky blue:#87CEEB;\nskky blue:#87CEEB;\nmist titanium:#B5B7B3;\nmocha brown:#796052;\nrock black:#28292B;\nsolar orange:#F47A32;\ntitanium gold:#C2AD82;\ntundra green:#63766A;\nvibe purple:#9C80BA;\ncream:#F3EBD9;\ngraphite:#4B4D50;\njasmine:#EEDDAA;\nmondrian:#E8DFD1;\ntitanium:#A6A6A1;",
     "swatch_size": "medium",
     "pc_swatches_type": "text",
     "pc_swatch_color_show_by_default": 5,
